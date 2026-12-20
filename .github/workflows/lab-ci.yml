@@ -1,0 +1,12 @@
+name: Lab tests
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -r requirements.txt
+      - run: pytest lab/airflow/tests -q
+      - run: mvn -B -q verify

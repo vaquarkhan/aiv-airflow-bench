@@ -1,7 +1,8 @@
 name: AIV Gate
 
 # Runs every pull request against the 23-gate lab policy on main.
-# aiv-cli is built from vaquarkhan/aiv-integrity-gate main so unreleased calibration fixes apply.
+# aiv-cli is built from vaquarkhan/aiv-integrity-gate main (or the ref in the AIV_SOURCE_REF variable)
+# so unreleased calibration fixes apply.
 on:
   pull_request:
     branches: [main]
@@ -29,7 +30,7 @@ jobs:
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           repository: vaquarkhan/aiv-integrity-gate
-          ref: main
+          ref: ${{ vars.AIV_SOURCE_REF || 'main' }}
           path: .aiv-build
 
       - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9
