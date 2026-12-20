@@ -22,4 +22,10 @@ public class SnapshotRetention {
     }
     return result;
   }
+
+  public void requireCatalog(boolean reachable) {
+    if (!reachable) {
+      throw new IllegalStateException("catalog unreachable");
+    }
+  }
 }
