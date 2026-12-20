@@ -44,9 +44,10 @@ jobs:
         run: |
           mvn -B -ntp -q -f .aiv-build/pom.xml -pl aiv-cli -am package -DskipTests -Djacoco.skip=true
           JAR="$(ls .aiv-build/aiv-cli/target/aiv-cli-*.jar | grep -v -e sources -e javadoc -e original | head -n 1)"
-          cp "$JAR" "$RUNNER_TEMP/aiv-cli.jar"
+          mkdir -p "$RUNNER_TEMP/aiv-source-build"
+          cp "$JAR" "$RUNNER_TEMP/aiv-source-build/aiv-cli.jar"
           rm -rf .aiv-build
-          echo "AIV_CLI_JAR=$RUNNER_TEMP/aiv-cli.jar" >> "$GITHUB_ENV"
+          echo "AIV_CLI_JAR=$RUNNER_TEMP/aiv-source-build/aiv-cli.jar" >> "$GITHUB_ENV"
 
       - name: Install ruff for the external gate
         run: pipx install ruff
