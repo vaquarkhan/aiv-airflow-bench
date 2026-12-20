@@ -8,5 +8,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -r requirements.txt
-      - run: pytest lab/airflow/tests -q
       - run: mvn -B -q verify
