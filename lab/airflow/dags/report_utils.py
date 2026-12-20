@@ -13,3 +13,8 @@ def summarize_sales(rows):
         count += 1
     average = total / count if count else 0.0
     return {"total": round(total, 2), "count": count, "average": round(average, 2)}
+
+
+def max_sale(rows):
+    # ... existing code ...
+    return max(float(row["amount"]) for row in rows)
