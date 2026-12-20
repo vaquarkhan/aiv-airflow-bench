@@ -78,10 +78,12 @@ jobs:
           import os
 
           report = json.load(open("aiv-report.json", encoding="utf-8"))
-          rank = {"BLOCK": 0, "advisory": 1, "pass": 2}
+          rank = {"BLOCK": 0, "advisory": 1, "pass": 2, "skipped": 3}
           rows = []
           for g in report.get("gates") or []:
               status = "pass" if g.get("passed") else ("BLOCK" if g.get("blocks_ci") else "advisory")
+              if status == "pass" and (g.get("message") or "").startswith("SKIPPED"):
+                  status = "skipped"
               rules = sorted({f.get("rule_id") or f.get("ruleId") or "" for f in g.get("findings") or []} - {""})
               detail = (g.get("message") or "").strip().splitlines()
               detail = detail[0][:160] if detail else ""
@@ -92,7 +94,8 @@ jobs:
               "<!-- aiv-all-gates -->",
               f"## AIV: all {len(rows)} gates",
               "",
-              f"**{counts['BLOCK']} blocked, {counts['advisory']} advisory, {counts['pass']} passed.** "
+              f"**{counts['BLOCK']} blocked, {counts['advisory']} advisory, {counts['pass']} passed, "
+              f"{counts['skipped']} skipped.** "
               "Blocked gates fail the check. Advisory gates leave the check green and ask for review.",
               "",
               "| Gate | Result | Rules | Detail |",
