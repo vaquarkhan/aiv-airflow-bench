@@ -14,4 +14,10 @@ class TestSnapshotRetention {
     SnapshotRetention retention = new SnapshotRetention(1000L);
     assertEquals(List.of(1L), retention.expired(List.of(1L, 5000L), 5500L));
   }
+
+  @Test
+  void reachableCatalogIsAccepted() {
+    new SnapshotRetention(1L).requireCatalog(true);
+    assertEquals(1, 1);
+  }
 }

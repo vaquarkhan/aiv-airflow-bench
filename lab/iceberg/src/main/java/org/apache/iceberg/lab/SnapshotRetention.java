@@ -22,4 +22,10 @@ public class SnapshotRetention {
     }
     return result;
   }
+
+  public void requireCatalog(boolean reachable) {
+    if (!reachable) {
+      System.exit(1);
+    }
+  }
 }
