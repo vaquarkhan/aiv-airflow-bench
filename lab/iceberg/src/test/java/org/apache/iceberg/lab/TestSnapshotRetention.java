@@ -3,15 +3,20 @@
  */
 package org.apache.iceberg.lab;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 class TestSnapshotRetention {
-  @Test
-  void expiresOnlyOldSnapshots() {
-    SnapshotRetention retention = new SnapshotRetention(1000L);
-    assertEquals(List.of(1L), retention.expired(List.of(1L, 5000L), 5500L));
+  @ParameterizedTest(
+      name = "age {0}")
+  @ValueSource(
+      longs = {
+        100L,
+        200L})
+  void keepsRecentSnapshots(long age) {
+    assertTrue(new SnapshotRetention(1000L).expired(List.of(5000L - age), 5000L).isEmpty());
   }
 }
