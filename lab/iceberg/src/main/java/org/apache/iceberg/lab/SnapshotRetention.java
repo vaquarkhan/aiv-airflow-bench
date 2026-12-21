@@ -22,4 +22,8 @@ public class SnapshotRetention {
     }
     return result;
   }
+
+  public int expiredCount(List<Long> snapshotTimestamps, long nowMillis) {
+    return expired(snapshotTimestamps, nowMillis).size();
+  }
 }
