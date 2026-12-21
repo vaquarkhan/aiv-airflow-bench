@@ -11,5 +11,5 @@ def summarize_sales(rows):
             continue
         total += amount
         count += 1
-    average = total / count if count else 0.0
+    average = (total / count) if count else 0.0
     return {"total": round(total, 2), "count": count, "average": round(average, 2)}
