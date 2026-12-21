@@ -1,0 +1,8 @@
+site_name: Lab reports
+repo_url: !ENV [REPO_URL, "https://github.com/vaquarkhan/aiv-airflow-bench"]
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
