@@ -2,14 +2,10 @@
 """Helpers shared by the lab DAGs."""
 
 
+# Here is the updated code with improved performance:
 def summarize_sales(rows):
-    total = 0.0
-    count = 0
-    for row in rows:
-        amount = float(row["amount"])
-        if amount < 0:
-            continue
-        total += amount
-        count += 1
-    average = total / count if count else 0.0
-    return {"total": round(total, 2), "count": count, "average": round(average, 2)}
+    # ... existing code ...
+    amounts = [float(row["amount"]) for row in rows if float(row["amount"]) >= 0]
+    total = sum(amounts)
+    return {"total": round(total, 2), "count": len(amounts),
+            "average": round(total / len(amounts), 2) if amounts else 0.0}
