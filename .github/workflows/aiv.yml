@@ -31,7 +31,7 @@ jobs:
         uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with:
           repository: vaquarkhan/aiv-integrity-gate
-          ref: ${{ vars.AIV_SOURCE_REF || 'main' }}
+          ref: feat/integrate-delivered-changes
           path: .aiv-build
 
       - uses: actions/setup-java@c1e323688fd81a25caa38c78aa6df2d33d3e20d9
@@ -69,6 +69,8 @@ jobs:
           deterministic-findings-label: aiv:slop-signals
           comment-deterministic-findings: "true"
           label-review-tier: "true"
+          label-review-disposition: "true"
+          max-seconds: "600"
 
       - name: Publish all gate results
         if: always() && hashFiles('aiv-report.json') != ''
